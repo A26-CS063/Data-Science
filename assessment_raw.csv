@@ -1,0 +1,40 @@
+tabel,kolom,jenis_masalah,jumlah,contoh
+students,kontak,nilai wajib kosong,6,
+students,usia,di luar rentang 10-80,5,[150]
+assessments,skor_pelafalan,kosong,8,
+assessments,skor_pelafalan,desimal pakai koma,389,"75,5"
+assessments,skor_kelancaran,skor di luar 0-100,1,[115.0]
+assessments,skor_kelancaran,desimal pakai koma,430,"75,5"
+assessments,skor_tata_bahasa,desimal pakai koma,433,"75,5"
+assessments,skor_kosakata,skor di luar 0-100,1,[200.0]
+assessments,skor_kosakata,desimal pakai koma,401,"75,5"
+assessments,skor_nada,skor di luar 0-100,1,[125.0]
+assessments,skor_nada,desimal pakai koma,409,"75,5"
+assessments,skor_komunikasi,skor di luar 0-100,1,[-2.0]
+assessments,skor_komunikasi,desimal pakai koma,408,"75,5"
+students,tanggal_daftar_pertama,format tanggal bukan YYYY-MM-DD,427,['18/05/2026']
+registrations,tanggal_daftar,format tanggal bukan YYYY-MM-DD,629,['17-05-2026']
+assessments,tanggal,format tanggal bukan YYYY-MM-DD,323,['21/05/2026']
+payments,tanggal_bayar,format tanggal bukan YYYY-MM-DD,745,['17/05/2026']
+ledger,tanggal,format tanggal bukan YYYY-MM-DD,799,['17/05/2026']
+students,kontak,format nomor bukan 62xxxxxxxxxx,795,['08953338726']
+students,nama,spasi berlebih / huruf besar-kecil tidak seragam,75,['prasetyo maulana']
+students,status,nilai di luar domain (variasi penulisan),95,"['lulus', 'lulus']"
+registrations,status,nilai di luar domain (variasi penulisan),126,"['dibatalkan', 'SELESAI ']"
+registrations,mode_belajar,nilai di luar domain (variasi penulisan),97,"['daring', 'Online']"
+payments,metode,nilai di luar domain (variasi penulisan),288,"['TF', 'Transfer Bank']"
+ledger,tipe,nilai di luar domain (variasi penulisan),132,"['IN', 'IN']"
+ledger,kategori,nilai di luar domain (variasi penulisan),135,"['Pembayaran Siswa', 'Pembayaran Siswa']"
+reviews,label_sentimen,nilai di luar domain (variasi penulisan),20,"['Positif', 'Positif']"
+assessments,level_diminta,penulisan level tidak seragam,58,"['Shuo5', 'SHUO 3']"
+assessments,level_final_laoshi,penulisan level tidak seragam,65,"['Shuo2', 'Shuo4']"
+payments,jumlah_idr,nominal bukan angka murni (Rp/titik/koma),1478,['Rp150.000']
+ledger,nominal_idr,nominal bukan angka murni (Rp/titik/koma),1545,"['500.000,00']"
+students,kontak+nama,baris duplikat (kontak dan nama sama),30,
+payments,registrasi+tanggal+jumlah+metode,baris duplikat,10,
+ledger,tanggal+tipe+kategori+nominal+deskripsi,baris duplikat,5,
+assessments,registration_id+jenis,lebih dari satu penilaian per jenis per pendaftaran,6,
+reviews,student_id+teks,ulasan ganda,5,
+assessments,skor_total,tidak sama dengan jumlah berbobot 6 skor rubrik,6,
+ledger,nominal_idr,pemasukan tidak sama dengan pembayaran terkait,3,
+classes,period+jam_mulai+teacher_id,laoshi mengajar dua kelas pada jam sama,2,"[('PR202606', '08:45', 'T03')]"

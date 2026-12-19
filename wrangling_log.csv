@@ -1,0 +1,39 @@
+tahap,tabel,langkah,aturan,baris_terdampak,baris_dibuang
+pengumpulan,(semua),Muat raw/*.csv,Semua kolom dibaca sebagai teks agar format asli tidak hilang,16638,0
+penilaian,(semua),Tulis reports/assessment_raw.csv,Daftar masalah per tabel/kolom sebelum dibersihkan,39,0
+pembersihan,classes,Pindahkan kelas yang laoshinya bentrok,Laoshi sama pada periode+jam sama: kelas ber-ID lebih besar dipindah ke laoshi yang kosong pada jam itu,2,0
+pembersihan,students,Rapikan nama,"Hapus spasi ganda, huruf kapital awal kata",75,0
+pembersihan,students,Seragamkan nomor kontak,Ambil digit; awalan 0/+62/8 -> 62; panjang 10-14 digit,795,0
+pembersihan,students,Kosongkan usia tidak wajar,"Usia di luar 10-80 -> kosong (kolom opsional), tidak diimputasi",5,0
+pembersihan,students,Karantina siswa data wajib tidak lengkap/tidak valid,Kontak/tanggal/status/nama wajib; tidak ada imputasi; baris disimpan di clean/quarantine.csv,6,6
+pembersihan,students,Hapus siswa duplikat,Duplikat = kontak (ternormalisasi) + nama sama,30,30
+pembersihan,registrations,Seragamkan status dan mode,"Huruf kecil, hapus spasi, sinonim -> domain baku",215,0
+pembersihan,registrations,Karantina pendaftaran tidak valid,Status/mode/tanggal tidak terbaca,0,0
+pembersihan,registrations,Hapus baris tanpa induk (siswa),student_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),6,6
+pembersihan,registration_items,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),6,6
+pembersihan,enrollments,Hapus enrollment ganda,registrasi+item+kelas,0,0
+pembersihan,enrollments,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),0,0
+pembersihan,status_history,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),13,13
+pembersihan,assessments,Seragamkan penulisan level,'shuo 3'/'SHUO3' -> 'Shuo 3',117,0
+pembersihan,assessments,Hapus penilaian ganda per jenis per pendaftaran,Pertahankan penilaian bertanggal terbaru,6,6
+pembersihan,assessments,Karantina penilaian tanpa level,Level diminta/final wajib (label pelatihan),0,0
+pembersihan,assessments,Kosongkan skor di luar rentang rubrik dan beri flag,Semua 6 skor rubrik harus 0-100; tidak ditebak,4,0
+pembersihan,assessments,Hitung ulang skor_total yang tidak konsisten,skor_total = jumlah berbobot 6 skor (20%/10%); kosong jika ada skor kosong,167,0
+pembersihan,assessments,Beri flag skor tidak lengkap,Ada skor rubrik kosong -> flag_data; dikeluarkan dari data latih,12,0
+pembersihan,assessments,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),0,0
+pembersihan,payments,"Seragamkan nominal, tanggal, metode",Hapus Rp/titik/koma desimal; tanggal hari-dulu -> ISO; sinonim metode,1867,0
+pembersihan,payments,Karantina pembayaran tidak valid,"Nominal <=0/tidak terbaca, metode/tanggal tidak valid",0,0
+pembersihan,payments,Hapus pembayaran duplikat,Registrasi+tanggal+nominal+metode+jenis sama; pertahankan ID terkecil,10,10
+pembersihan,payments,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),0,0
+pembersihan,ledger,"Seragamkan tanggal, nominal, tipe, kategori","Format ISO, angka murni, domain baku",1936,0
+pembersihan,ledger,Karantina transaksi tidak valid,Tanggal/nominal/tipe/kategori tidak terbaca,0,0
+pembersihan,ledger,Hapus pemasukan tanpa pembayaran induk,payment_id tidak ada di payments bersih,0,0
+pembersihan,ledger,Koreksi nominal pemasukan dari payments,Baris ber-payment_id: nominal = payments.jumlah_idr (sumber kebenaran),3,0
+pembersihan,ledger,Hapus transaksi kas duplikat,Semua kolom bisnis sama; pertahankan ID terkecil,5,5
+pembersihan,refunds,Hapus baris tanpa induk (pendaftaran),registration_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),0,0
+pembersihan,reviews,Rapikan teks dan label sentimen,strip; Positif/POS -> positif; Negatif/NEG -> negatif,20,0
+pembersihan,reviews,Hapus ulasan ganda,Siswa+teks+tanggal sama,5,5
+pembersihan,reviews,Hapus baris tanpa induk (siswa),student_id tidak ada di tabel induk setelah pembersihan (duplikat/karantina),0,0
+penyediaan,registration_payment_summary,Bangun ringkasan pembayaran per pendaftaran,tagihan vs total pembayaran,1467,0
+penyediaan,laporan_bulanan,Bangun laporan bulanan dari buku kas,SUM per bulan,7,0
+penyediaan,ml_level,Split latih/uji 80/20 per siswa,seed=42; hanya penilaian lengkap tanpa flag; split sebelum preprocessing,810,0
